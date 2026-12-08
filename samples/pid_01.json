@@ -1,0 +1,52 @@
+{
+  "scene_id": "scene_01",
+  "nodes": [
+    {
+      "id": 1,
+      "name": "header_pipe_01",
+      "cls": "pipe"
+    },
+    {
+      "id": 2,
+      "name": "elbow_01",
+      "cls": "elbow"
+    },
+    {
+      "id": 3,
+      "name": "gate_valve_01",
+      "cls": "valve"
+    },
+    {
+      "id": 4,
+      "name": "support_column_01",
+      "cls": "column"
+    },
+    {
+      "id": 5,
+      "name": "cross_beam_01",
+      "cls": "beam"
+    }
+  ],
+  "edges": [
+    {
+      "from": 1,
+      "to": 3,
+      "relation": "inline_valve"
+    },
+    {
+      "from": 3,
+      "to": 2,
+      "relation": "connects_to_elbow"
+    },
+    {
+      "from": 1,
+      "to": 4,
+      "relation": "supported_by"
+    },
+    {
+      "from": 1,
+      "to": 5,
+      "relation": "supported_by"
+    }
+  ]
+}

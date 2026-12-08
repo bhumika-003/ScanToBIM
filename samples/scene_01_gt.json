@@ -1,0 +1,92 @@
+{
+  "scene_id": "scene_01",
+  "seed": 42,
+  "noise_std_m": 0.003,
+  "objects": [
+    {
+      "object_id": 1,
+      "name": "header_pipe_01",
+      "cls": "pipe",
+      "kind": "cylinder",
+      "pos": [
+        3.5,
+        0.0,
+        1.4
+      ],
+      "rpy_deg": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "point_count": 379
+    },
+    {
+      "object_id": 2,
+      "name": "elbow_01",
+      "cls": "elbow",
+      "kind": "torus",
+      "pos": [
+        3.5,
+        1.5,
+        1.4
+      ],
+      "rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "point_count": 72
+    },
+    {
+      "object_id": 3,
+      "name": "gate_valve_01",
+      "cls": "valve",
+      "kind": "sphere",
+      "pos": [
+        3.5,
+        0.4,
+        1.4
+      ],
+      "rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "point_count": 102
+    },
+    {
+      "object_id": 4,
+      "name": "support_column_01",
+      "cls": "column",
+      "kind": "cylinder",
+      "pos": [
+        4.6,
+        -0.8,
+        1.4
+      ],
+      "rpy_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "point_count": 304
+    },
+    {
+      "object_id": 5,
+      "name": "cross_beam_01",
+      "cls": "beam",
+      "kind": "box",
+      "pos": [
+        4.2,
+        0.2,
+        2.3
+      ],
+      "rpy_deg": [
+        0.0,
+        12.0,
+        -15.0
+      ],
+      "point_count": 412
+    }
+  ]
+}
