@@ -1,0 +1,32 @@
+# Mechanical Part Size Catalog & Clearance Rules (`Assem1 V1` — Case 1)
+
+All dimensions are converted from SolidWorks millimetre (`mm`) measurements into **metres (`m`)** for the Scan2BIM-Trust simulated plant scenes.
+
+---
+
+## 1. Standard Part Dimensions (in Metres)
+
+| Part Name (CAD) | Target OBJ Filename | Category | Key Dimensions (m) | Radius / Diameter (m) | Elevation & Assembly Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Base Plate / Skid** (`my new base`) | `base_plate.obj` | Structure | Length: `1.500 m`, Width: `3.000 m`, Height (Thickness): `0.150 m` | N/A | Base skid supporting tanks, pump, strainer, valve, and pressure vessel. |
+| **Storage Tank** (`tank_model`) | `tank_model.obj` | Tank / Vessel | Total Height: `4.494 m` (`4.49421 m`) | OD: `2.438 m` (`2.4384 m`), Radius: `1.219 m` (`1.2192 m`) | Vertical storage tank (`TANK-R` start and `TANK-L` end). |
+| **Pressure Tank** (`pressure tank`) | `pressure_tank.obj` | Tank / Vessel | Total Height: `2.114 m` (`2.11437 m`) | OD: `1.067 m` (`1.0668 m`), Radius: `0.533 m` (`0.5334 m`) | Pressurized vessel (`PTK-01`) along the elevated transfer line. |
+| **Centrifugal Pump** (`pump`) | `pump.obj` | Rotating Equipment | Length: `0.746 m` (`0.7458 m`), Width: `0.520 m` (`0.51986 m`), Height: `0.365 m` (`0.36513 m`) | Pipe OD: `0.112 m` (Radius: `0.056 m`) | Feed/transfer pump (`PMP-01`) downstream of `Y strainer`. |
+| **Flanged Gate / Check Valve** (`gate valve`) | `valve_gate.obj` | Valve | Face-to-Face Length: `0.445 m` (`0.44534 m`), Height: `0.458 m` (`0.45766 m`) | Flange OD: `0.292 m` (`0.2921 m`, Radius: `0.146 m`); Line OD: `0.112 m` | Isolation valve (`V-01`) between `pipe 2` and `pipe 3`. |
+| **Y-Strainer** (`Y strainer`) | `strainer_y.obj` | Inline Fitting | Face-to-Face Length: `0.210 m`, Height: `0.273 m` (`0.27323 m`) | Pipe OD: `0.112 m` (Radius: `0.056 m`) | Inline suction strainer (`STR-01`) between `pipe 3` spools. |
+| **90° Elbow** (`elbow`) | `elbow_90.obj` | Pipe Fitting | Bounding Box (`X × Y × Z`): `0.306 × 0.306 × 0.112 m` | Pipe OD: `0.112 m` (Radius: `0.056 m`) | Shared `0.306 × 0.306 × 0.112 m` geometry across all 90° elbows (`ELB-01`–`ELB-07`). |
+| **Pipe Spool 1** (`pipe1`) | `pipe_1.obj` | Pipe | Length: `0.400 m` | Pipe OD: `0.112 m` (Radius: `0.056 m`) | Short spool used in the elbow chain (`P1-01`, `P1-02`). |
+| **Pipe Spool 2** (`pipe2`) | `pipe_2.obj` | Pipe | Length: `0.759 m` (`0.7588 m`) | Pipe OD: `0.112 m` (Radius: `0.056 m`) | Long spool used on suction/discharge and return runs (`P2-01`–`P2-04`). |
+| **Pipe Spool 3** (`pipe3`) | `pipe_3.obj` | Pipe | Length: `0.563 m` (`0.56349 m`) | Pipe OD: `0.112 m` (Radius: `0.056 m`) | Medium spool (`0.112 m` OD / `0.056 m` radius); runs at `PRcolumn` height (`1.95 m`) on pressure-line spools (`P3-03`–`P3-05`). |
+| **Pipe Support Column** (`PRcolumn`) | `pr_column.obj` | Structural Support | Width: `1.200 m`, Length: `1.200 m`, Height: `1.950 m` | N/A | Vertical support column (`1.95 m` height); pressure pipe stands over at this height. |
+| **Pipe Clamp / Brusher** (`PRbrusher`) | `pr_brusher.obj` | Pipe Support | Thickness: `0.010 m` | Outer Radius: `0.152 m` (`0.1524 m`), Inner Radius: `0.112 m` | Ring/clamp support (`152.4 mm` outer radius, `112 mm` inner radius, `10 mm` thickness). |
+
+---
+
+## 2. Elevation & Spacing / Clearance Rules
+
+- **Pressure Pipe Elevation Rule (`1.95 m`):** The pressure pipe stands over at the height of `PRcolumn` (`1.950 m`), using `PRcolumn` as the elevation reference for the elevated pressure-side routing (`P3-03`, `P3-04`, `P3-05`).
+- **Pipe-to-Wall & Structure Clearance:** Maintain at least `0.25 m` clearance from `0.112 m` OD pipe outer surfaces to walls, columns (`PRcolumn`), or skid edges (`my new base`) for inspection and assembly.
+- **Parallel Pipe Spacing:** Maintain at least `0.30 m` surface-to-surface gap between parallel lines so flanged joints (`0.292 m` OD) and elbows (`0.306 × 0.306 × 0.112 m`) have room without overlap.
+- **Valve & Strainer Access Clearance:** Keep at least `0.60 m` clear access around `gate valve` stems/handwheels (`0.458 m` height) and at least `0.40 m` below `Y strainer` (`0.273 m` height) for basket servicing.
+- **Tank & Pump Maintenance Envelope:** Keep at least `0.80 m` service/walkway clearance around `tank_model` (`2.438 m` OD), `pressure tank` (`1.067 m` OD), and `pump` (`0.746 × 0.520 m`).

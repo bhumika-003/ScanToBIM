@@ -1,0 +1,40 @@
+# Mechanical Review Notes & Trust Validation (`mech_cad/review_notes.md`)
+
+**Project:** SCAN2BIM-TRUST — Push 3 (Final Review & Trust Notes)  
+**Reference Assembly:** `Assem1 V1` (Case 1 — Water Treatment & Filtration Skid)  
+**Coordinate & Measurement Units:** Metres (`m`), converted from SolidWorks millimetres (`mm`)  
+**Status:** Finalized for Push 3 Handoff  
+
+---
+
+## 1. Purpose & Scope
+This document provides final engineering review observations, elevation and clearance constraints, and trust-validation flags for the `Assem1 V1` mechanical handover package (`catalog.md`, `pid_area.json`, and `manual_timing.md`). It guides the CSE/CSIT team on which geometric dimensions and topological connections carry high certainty versus where occlusion, orientation, or tolerance checks are critical during 3D scene generation and scan-to-BIM reconstruction.
+
+---
+
+## 2. Key Elevation, Routing & Structural Notes
+* **Pressure Pipe Elevation (`1.95 m`):** The elevated pressure-side piping (`P3-03`, `P3-04`, `P3-05`) stands over at the exact height of `PRcolumn` (`1.200 m × 1.200 m × 1.950 m`), establishing `1.950 m` as the vertical centerline/support reference for that run.
+* **Right-to-Left Flow Sequence (`24` Nodes, `23` Edges):** 
+  * **Suction Line (`LINE-101-SUCTION`):** Traces from the right-side storage tank (`tank_model`, `2.4384 m` OD × `4.49421 m` H) through `pipe2` (`0.7588 m` L, `0.112 m` OD), `gate valve` (`0.44534 m` L, `0.2921 m` flange OD, `0.45766 m` H), `pipe3` (`0.56349 m` L, `0.112 m` OD), `Y strainer` (`0.210 m` L, `0.27323 m` H, `0.112 m` OD), and `pipe3` into `pump` (`0.7458 × 0.51986 × 0.36513 m`).
+  * **Discharge & Pressure Tank Line (`LINE-102-DISCHARGE-TO-PTK`):** Routes from `pump` through `pipe2`, alternating `90° elbows` (`ELB-01`–`ELB-05`, `0.306 × 0.306 × 0.112 m` bbox) with `pipe1` (`0.400 m` L) and elevated `pipe3` (`0.56349 m` L) spools into `pressure tank` (`1.0668 m` OD × `2.11437 m` H).
+  * **Return Line (`LINE-103-PTK-TO-TANK`):** Exits `pressure tank` via elevated `pipe3` (`P3-05`), `ELB-06`, `pipe2` (`P2-03`), `ELB-07`, and `pipe2` (`P2-04`) into the opposite target storage tank (`tank_model`).
+* **Skid & Support Hardware:** `my new base` (`1.500 × 3.000 × 0.150 m`) anchors the primary equipment footprint, while `PRbrusher` (`0.1524 m` outer radius, `0.112 m` inner radius, `0.010 m` thickness) provides ring/clamp support matching the `0.112 m` outer diameter of the pipe spools.
+
+---
+
+## 3. Trust-Validation Flags & Watchouts for CSE / CSIT Integration
+
+| Item / Area | Trust Level | Observation & Verification Note | Recommended Action in Code / Pipeline |
+| :--- | :---: | :--- | :--- |
+| **Unit Consistency (`m` vs. `mm`)** | **High** | All dimensions across `catalog.md`, `pid_area.json`, and `manual_timing.md` are pre-converted from `mm` to **metres (`m`)**. | Verify scene loaders and ray-cast scripts read `"units": "metres"` directly and do not apply an extra `0.001` scaling factor. |
+| **Shared `90° elbow` Geometry** | **Medium–High** | All 7 elbow instances (`ELB-01`–`ELB-07`) reference a single shared mesh (`0.306 × 0.306 × 0.112 m` bounding box, `0.112 m` bore/OD). | Explicitly verify local axis rotations (`90°` turns across X/Y/Z planes) when instantiating elbows in the 3D scene graph. |
+| **Design Library vs. Custom Parts** | **Medium** | `tank_model`, `pressure tank`, and `gate valve` originate from the SolidWorks Design Library, while `pump`, `Y strainer`, spools, elbows, and supports are custom-modeled. | Treat complex multi-feature fittings (`gate valve`, `Y strainer`, `pump`) as higher-variance surfaces during scan-to-CAD alignment. |
+| **Support & Clamp Contact (`PRcolumn`, `PRbrusher`)** | **Medium** | `PRcolumn` sets the `1.950 m` pressure-pipe height, and `PRbrusher` (`0.112 m` inner radius) fits flush around `0.112 m` OD pipes. | Check for minor mesh overlap or floating gaps at the `1.950 m` elevation interface and clamp contact faces. |
+| **Line-of-Sight Occlusion** | **Medium** | Tall vessels (`4.49421 m` storage tanks, `2.11437 m` pressure tank) and compact valve/strainer spacing (`0.210 m`–`0.7588 m` spools) create blind spots in simulated scans. | Flag occluded rear faces of valves, strainers, and lower pipe runs as low-visibility zones in trust scoring. |
+
+---
+
+## 4. Complete Mechanical Handover Summary (All 3 Pushes)
+* **Push 1 (`catalog.md`, `pid_area.json`):** Finalized with exact metre (`m`) dimensions, clearance rules, `1.950 m` `PRcolumn` elevation rule, and the 24-node / 23-edge right-to-left P&ID topology.
+* **Push 2 (`manual_timing.md` & `.obj` Exports):** Finalized timing benchmark (`60 min` custom part modeling + `55 min` assembly & routing = `115 min` / `1.92 hr` total, accounting for Design Library reuse of tanks and gate valve). *Pending final Blender `.obj` export of individual part meshes into `mech_cad/parts/`.*
+* **Push 3 (`review_notes.md`):** Finalized with structural elevation rules, occlusion watchouts, and trust-validation checks for CSE/CSIT integration.

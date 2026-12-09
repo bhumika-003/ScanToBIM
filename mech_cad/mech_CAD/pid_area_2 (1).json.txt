@@ -1,0 +1,580 @@
+{
+  "schema_version": "1.0.1",
+  "project": "SCAN2BIM-TRUST",
+  "deliverable": "mech_cad/pid_area.json",
+  "area_id": "AREA-01",
+  "area_name": "Right-to-Left Process Line (Tank -> Pump -> Pressure Tank -> Tank)",
+  "flow_direction": "Right-side Tank (TANK-R) -> Suction (Gate Valve, Y-Strainer, Pump) -> Discharge Elbow/Pipe Chain -> Pressure Tank (PTK-01) -> Return Line -> Target Tank (TANK-L)",
+  "elevation_rule": "Pressure pipe stands over at the height of PRcolumn (1.95 m)",
+  "units": "metres",
+  "nodes": [
+    {
+      "id": "TANK-R",
+      "tag": "TANK-R",
+      "type": "storage_tank",
+      "part_file": "mech_cad/parts/tank_model.obj",
+      "description": "Right-Side Storage Tank (Start)",
+      "dimensions_m": {
+        "diameter": 2.4384,
+        "radius": 1.2192,
+        "height": 4.49421
+      }
+    },
+    {
+      "id": "P2-01",
+      "tag": "P2-01",
+      "type": "pipe",
+      "part_file": "mech_cad/parts/pipe2.obj",
+      "description": "Suction Header Spool 1",
+      "dimensions_m": {
+        "diameter": 0.112,
+        "radius": 0.056,
+        "length": 0.7588
+      }
+    },
+    {
+      "id": "V-01",
+      "tag": "V-01",
+      "type": "gate_valve",
+      "part_file": "mech_cad/parts/gate_valve.obj",
+      "description": "Suction Isolation Gate Valve",
+      "dimensions_m": {
+        "length": 0.44534,
+        "flange_diameter": 0.2921,
+        "height": 0.45766
+      }
+    },
+    {
+      "id": "P3-01",
+      "tag": "P3-01",
+      "type": "pipe",
+      "part_file": "mech_cad/parts/pipe3.obj",
+      "description": "Valve-to-Strainer Spool 1",
+      "dimensions_m": {
+        "diameter": 0.112,
+        "radius": 0.056,
+        "length": 0.56349
+      }
+    },
+    {
+      "id": "STR-01",
+      "tag": "STR-01",
+      "type": "strainer",
+      "part_file": "mech_cad/parts/y_strainer.obj",
+      "description": "Suction Y-Strainer",
+      "dimensions_m": {
+        "length": 0.21,
+        "diameter": 0.112,
+        "radius": 0.056,
+        "height": 0.27323
+      }
+    },
+    {
+      "id": "P3-02",
+      "tag": "P3-02",
+      "type": "pipe",
+      "part_file": "mech_cad/parts/pipe3.obj",
+      "description": "Strainer-to-Pump Suction Spool 2",
+      "dimensions_m": {
+        "diameter": 0.112,
+        "radius": 0.056,
+        "length": 0.56349
+      }
+    },
+    {
+      "id": "PMP-01",
+      "tag": "PMP-01",
+      "type": "pump",
+      "part_file": "mech_cad/parts/pump.obj",
+      "description": "Main Transfer / Feed Pump",
+      "dimensions_m": {
+        "length": 0.7458,
+        "width": 0.51986,
+        "height": 0.36513
+      }
+    },
+    {
+      "id": "P2-02",
+      "tag": "P2-02",
+      "type": "pipe",
+      "part_file": "mech_cad/parts/pipe2.obj",
+      "description": "Pump Discharge Spool 2",
+      "dimensions_m": {
+        "diameter": 0.112,
+        "radius": 0.056,
+        "length": 0.7588
+      }
+    },
+    {
+      "id": "ELB-01",
+      "tag": "ELB-01",
+      "type": "elbow_90",
+      "part_file": "mech_cad/parts/elbow.obj",
+      "description": "90\u00b0 Elbow 1",
+      "dimensions_m": {
+        "pipe_diameter": 0.112,
+        "bbox_m": [
+          0.306,
+          0.306,
+          0.112
+        ]
+      }
+    },
+    {
+      "id": "P1-01",
+      "tag": "P1-01",
+      "type": "pipe",
+      "part_file": "mech_cad/parts/pipe1.obj",
+      "description": "Short Spool 1",
+      "dimensions_m": {
+        "diameter": 0.112,
+        "radius": 0.056,
+        "length": 0.4
+      }
+    },
+    {
+      "id": "ELB-02",
+      "tag": "ELB-02",
+      "type": "elbow_90",
+      "part_file": "mech_cad/parts/elbow.obj",
+      "description": "90\u00b0 Elbow 2",
+      "dimensions_m": {
+        "pipe_diameter": 0.112,
+        "bbox_m": [
+          0.306,
+          0.306,
+          0.112
+        ]
+      }
+    },
+    {
+      "id": "P1-02",
+      "tag": "P1-02",
+      "type": "pipe",
+      "part_file": "mech_cad/parts/pipe1.obj",
+      "description": "Short Spool 2",
+      "dimensions_m": {
+        "diameter": 0.112,
+        "radius": 0.056,
+        "length": 0.4
+      }
+    },
+    {
+      "id": "ELB-03",
+      "tag": "ELB-03",
+      "type": "elbow_90",
+      "part_file": "mech_cad/parts/elbow.obj",
+      "description": "90\u00b0 Elbow 3",
+      "dimensions_m": {
+        "pipe_diameter": 0.112,
+        "bbox_m": [
+          0.306,
+          0.306,
+          0.112
+        ]
+      }
+    },
+    {
+      "id": "P3-03",
+      "tag": "P3-03",
+      "type": "pipe",
+      "part_file": "mech_cad/parts/pipe3.obj",
+      "description": "Intermediate Spool 3",
+      "dimensions_m": {
+        "diameter": 0.112,
+        "radius": 0.056,
+        "length": 0.56349
+      },
+      "elevation_note": "Pressure pipe runs above PRcolumn at column height (1.95 m)",
+      "supported_by": "PRcolumn"
+    },
+    {
+      "id": "ELB-04",
+      "tag": "ELB-04",
+      "type": "elbow_90",
+      "part_file": "mech_cad/parts/elbow.obj",
+      "description": "90\u00b0 Elbow 4",
+      "dimensions_m": {
+        "pipe_diameter": 0.112,
+        "bbox_m": [
+          0.306,
+          0.306,
+          0.112
+        ]
+      }
+    },
+    {
+      "id": "P3-04",
+      "tag": "P3-04",
+      "type": "pipe",
+      "part_file": "mech_cad/parts/pipe3.obj",
+      "description": "Intermediate Spool 4",
+      "dimensions_m": {
+        "diameter": 0.112,
+        "radius": 0.056,
+        "length": 0.56349
+      },
+      "elevation_note": "Pressure pipe runs above PRcolumn at column height (1.95 m)",
+      "supported_by": "PRcolumn"
+    },
+    {
+      "id": "ELB-05",
+      "tag": "ELB-05",
+      "type": "elbow_90",
+      "part_file": "mech_cad/parts/elbow.obj",
+      "description": "90\u00b0 Elbow 5 (Pressure Tank Approach)",
+      "dimensions_m": {
+        "pipe_diameter": 0.112,
+        "bbox_m": [
+          0.306,
+          0.306,
+          0.112
+        ]
+      }
+    },
+    {
+      "id": "PTK-01",
+      "tag": "PTK-01",
+      "type": "pressure_tank",
+      "part_file": "mech_cad/parts/pressure_tank.obj",
+      "description": "Pressurized Vessel / Tank",
+      "dimensions_m": {
+        "diameter": 1.0668,
+        "radius": 0.5334,
+        "height": 2.11437
+      }
+    },
+    {
+      "id": "P3-05",
+      "tag": "P3-05",
+      "type": "pipe",
+      "part_file": "mech_cad/parts/pipe3.obj",
+      "description": "Pressure Tank Outlet Spool 5",
+      "dimensions_m": {
+        "diameter": 0.112,
+        "radius": 0.056,
+        "length": 0.56349
+      },
+      "elevation_note": "Pressure pipe runs above PRcolumn at column height (1.95 m)",
+      "supported_by": "PRcolumn"
+    },
+    {
+      "id": "ELB-06",
+      "tag": "ELB-06",
+      "type": "elbow_90",
+      "part_file": "mech_cad/parts/elbow.obj",
+      "description": "90\u00b0 Elbow 6",
+      "dimensions_m": {
+        "pipe_diameter": 0.112,
+        "bbox_m": [
+          0.306,
+          0.306,
+          0.112
+        ]
+      }
+    },
+    {
+      "id": "P2-03",
+      "tag": "P2-03",
+      "type": "pipe",
+      "part_file": "mech_cad/parts/pipe2.obj",
+      "description": "Return Line Spool 3",
+      "dimensions_m": {
+        "diameter": 0.112,
+        "radius": 0.056,
+        "length": 0.7588
+      }
+    },
+    {
+      "id": "ELB-07",
+      "tag": "ELB-07",
+      "type": "elbow_90",
+      "part_file": "mech_cad/parts/elbow.obj",
+      "description": "90\u00b0 Elbow 7",
+      "dimensions_m": {
+        "pipe_diameter": 0.112,
+        "bbox_m": [
+          0.306,
+          0.306,
+          0.112
+        ]
+      }
+    },
+    {
+      "id": "P2-04",
+      "tag": "P2-04",
+      "type": "pipe",
+      "part_file": "mech_cad/parts/pipe2.obj",
+      "description": "Return Line Spool 4",
+      "dimensions_m": {
+        "diameter": 0.112,
+        "radius": 0.056,
+        "length": 0.7588
+      }
+    },
+    {
+      "id": "TANK-L",
+      "tag": "TANK-L",
+      "type": "storage_tank",
+      "part_file": "mech_cad/parts/tank_model.obj",
+      "description": "Opposite / Target Storage Tank (End)",
+      "dimensions_m": {
+        "diameter": 2.4384,
+        "radius": 1.2192,
+        "height": 4.49421
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "E-01",
+      "from": "TANK-R",
+      "to": "P2-01",
+      "line_id": "LINE-101-SUCTION",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "Right-Side Storage Tank (Start) -> Suction Header Spool 1"
+    },
+    {
+      "id": "E-02",
+      "from": "P2-01",
+      "to": "V-01",
+      "line_id": "LINE-101-SUCTION",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "Suction Header Spool 1 -> Suction Isolation Gate Valve"
+    },
+    {
+      "id": "E-03",
+      "from": "V-01",
+      "to": "P3-01",
+      "line_id": "LINE-101-SUCTION",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "Suction Isolation Gate Valve -> Valve-to-Strainer Spool 1"
+    },
+    {
+      "id": "E-04",
+      "from": "P3-01",
+      "to": "STR-01",
+      "line_id": "LINE-101-SUCTION",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "Valve-to-Strainer Spool 1 -> Suction Y-Strainer"
+    },
+    {
+      "id": "E-05",
+      "from": "STR-01",
+      "to": "P3-02",
+      "line_id": "LINE-101-SUCTION",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "Suction Y-Strainer -> Strainer-to-Pump Suction Spool 2"
+    },
+    {
+      "id": "E-06",
+      "from": "P3-02",
+      "to": "PMP-01",
+      "line_id": "LINE-101-SUCTION",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "Strainer-to-Pump Suction Spool 2 -> Main Transfer / Feed Pump"
+    },
+    {
+      "id": "E-07",
+      "from": "PMP-01",
+      "to": "P2-02",
+      "line_id": "LINE-102-DISCHARGE-TO-PTK",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "Main Transfer / Feed Pump -> Pump Discharge Spool 2"
+    },
+    {
+      "id": "E-08",
+      "from": "P2-02",
+      "to": "ELB-01",
+      "line_id": "LINE-102-DISCHARGE-TO-PTK",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "Pump Discharge Spool 2 -> 90\u00b0 Elbow 1"
+    },
+    {
+      "id": "E-09",
+      "from": "ELB-01",
+      "to": "P1-01",
+      "line_id": "LINE-102-DISCHARGE-TO-PTK",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "90\u00b0 Elbow 1 -> Short Spool 1"
+    },
+    {
+      "id": "E-10",
+      "from": "P1-01",
+      "to": "ELB-02",
+      "line_id": "LINE-102-DISCHARGE-TO-PTK",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "Short Spool 1 -> 90\u00b0 Elbow 2"
+    },
+    {
+      "id": "E-11",
+      "from": "ELB-02",
+      "to": "P1-02",
+      "line_id": "LINE-102-DISCHARGE-TO-PTK",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "90\u00b0 Elbow 2 -> Short Spool 2"
+    },
+    {
+      "id": "E-12",
+      "from": "P1-02",
+      "to": "ELB-03",
+      "line_id": "LINE-102-DISCHARGE-TO-PTK",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "Short Spool 2 -> 90\u00b0 Elbow 3"
+    },
+    {
+      "id": "E-13",
+      "from": "ELB-03",
+      "to": "P3-03",
+      "line_id": "LINE-102-DISCHARGE-TO-PTK",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "90\u00b0 Elbow 3 -> Intermediate Spool 3"
+    },
+    {
+      "id": "E-14",
+      "from": "P3-03",
+      "to": "ELB-04",
+      "line_id": "LINE-102-DISCHARGE-TO-PTK",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "Intermediate Spool 3 -> 90\u00b0 Elbow 4"
+    },
+    {
+      "id": "E-15",
+      "from": "ELB-04",
+      "to": "P3-04",
+      "line_id": "LINE-102-DISCHARGE-TO-PTK",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "90\u00b0 Elbow 4 -> Intermediate Spool 4"
+    },
+    {
+      "id": "E-16",
+      "from": "P3-04",
+      "to": "ELB-05",
+      "line_id": "LINE-102-DISCHARGE-TO-PTK",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "Intermediate Spool 4 -> 90\u00b0 Elbow 5 (Pressure Tank Approach)"
+    },
+    {
+      "id": "E-17",
+      "from": "ELB-05",
+      "to": "PTK-01",
+      "line_id": "LINE-102-DISCHARGE-TO-PTK",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "90\u00b0 Elbow 5 (Pressure Tank Approach) -> Pressurized Vessel / Tank"
+    },
+    {
+      "id": "E-18",
+      "from": "PTK-01",
+      "to": "P3-05",
+      "line_id": "LINE-103-PTK-TO-TANK",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "Pressurized Vessel / Tank -> Pressure Tank Outlet Spool 5"
+    },
+    {
+      "id": "E-19",
+      "from": "P3-05",
+      "to": "ELB-06",
+      "line_id": "LINE-103-PTK-TO-TANK",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "Pressure Tank Outlet Spool 5 -> 90\u00b0 Elbow 6"
+    },
+    {
+      "id": "E-20",
+      "from": "ELB-06",
+      "to": "P2-03",
+      "line_id": "LINE-103-PTK-TO-TANK",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "90\u00b0 Elbow 6 -> Return Line Spool 3"
+    },
+    {
+      "id": "E-21",
+      "from": "P2-03",
+      "to": "ELB-07",
+      "line_id": "LINE-103-PTK-TO-TANK",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "Return Line Spool 3 -> 90\u00b0 Elbow 7"
+    },
+    {
+      "id": "E-22",
+      "from": "ELB-07",
+      "to": "P2-04",
+      "line_id": "LINE-103-PTK-TO-TANK",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "90\u00b0 Elbow 7 -> Return Line Spool 4"
+    },
+    {
+      "id": "E-23",
+      "from": "P2-04",
+      "to": "TANK-L",
+      "line_id": "LINE-103-PTK-TO-TANK",
+      "connection_type": "flanged_or_spool_joint",
+      "nominal_pipe_diameter_m": 0.112,
+      "notes": "Return Line Spool 4 -> Opposite / Target Storage Tank (End)"
+    }
+  ],
+  "structural_supports": [
+    {
+      "id": "SKID-01",
+      "type": "base_skid",
+      "part_file": "mech_cad/parts/my new base",
+      "dimensions_m": {
+        "length": 1.5,
+        "width": 3.0,
+        "height": 0.15
+      },
+      "supports_nodes": [
+        "TANK-R",
+        "V-01",
+        "STR-01",
+        "PMP-01",
+        "PTK-01",
+        "TANK-L"
+      ]
+    },
+    {
+      "id": "PRcolumn",
+      "type": "structural_column",
+      "part_file": "mech_cad/parts/PRcolumn",
+      "dimensions_m": {
+        "width": 1.2,
+        "length": 1.2,
+        "height": 1.95
+      },
+      "elevation_reference_m": 1.95,
+      "carries_pressure_pipe_above_height": true,
+      "notes": "Pressure pipe stands over at the height of PRcolumn (1.95 m)"
+    },
+    {
+      "id": "PRbrusher",
+      "type": "pipe_support_clamp",
+      "part_file": "mech_cad/parts/PRbrusher",
+      "dimensions_m": {
+        "outer_radius": 0.1524,
+        "inner_radius": 0.112,
+        "thickness": 0.01
+      }
+    }
+  ]
+}
