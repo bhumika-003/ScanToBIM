@@ -1,9 +1,18 @@
-
 import argparse
 import json
 import os
 import numpy as np
 import open3d as o3d
+
+CLS_TO_ID = {
+    "background": 0,
+    "beam": 0,
+    "column": 0,
+    "pipe": 1,
+    "elbow": 2,
+    "valve": 3,
+    "strainer": 4,
+}
 
 
 def rpy_to_matrix(rpy_deg):
@@ -126,8 +135,22 @@ def simulate_scene(
     cls = np.concatenate(all_cls) if all_cls else np.array([], dtype="<U16")
     scanner = np.concatenate(all_scan) if all_scan else np.array([], dtype="<U16")
 
+    points = xyz.astype(np.float32)
+    object_id = object_id.astype(np.int32)
+    class_id = np.array([CLS_TO_ID.get(str(c), 0) for c in cls], dtype=np.int32)
+    scanner_id = scanner
+
     npz_path = os.path.join(out_dir, f"{scene_id}.npz")
-    np.savez(npz_path, xyz=xyz, object_id=object_id, cls=cls, scanner=scanner)
+    np.savez(
+        npz_path,
+        points=points,
+        object_id=object_id,
+        class_id=class_id,
+        scanner_id=scanner_id,
+        xyz=xyz,
+        cls=cls,
+        scanner=scanner,
+    )
 
     gt_objects = []
     for obj in objects:
