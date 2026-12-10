@@ -1,0 +1,13 @@
+{
+  "expected_connections": [
+    ["TANK-01", "PIPE-01"],
+    ["PIPE-01", "VALVE-01"],
+    ["VALVE-01", "PUMP-01"],
+    ["PUMP-01", "PIPE-02"]
+  ],
+  "reconstructed_connections": [
+    ["TANK-01", "PIPE-01"],
+    ["PIPE-01", "PUMP-01"],
+    ["PUMP-01", "PIPE-02"]
+  ]
+}

@@ -1,0 +1,198 @@
+import json
+from pathlib import Path
+
+import numpy as np
+
+
+CLS_TO_ID = {
+    0: "background",
+    1: "pipe",
+    2: "elbow",
+    3: "valve",
+    4: "strainer",
+}
+
+
+def load_json(path):
+    """Load a JSON file safely."""
+    path = Path(path)
+
+    if not path.exists():
+        raise FileNotFoundError(f"File not found: {path}")
+
+    with path.open("r", encoding="utf-8") as file:
+        return json.load(file)
+
+
+def normalize_objects(data):
+    """Convert supported JSON object formats into object records."""
+
+    if isinstance(data, list):
+        objects = data
+    elif isinstance(data, dict):
+        objects = data.get("objects", data.get("object_records"))
+
+        if objects is None:
+            raise ValueError(
+                "JSON must contain 'objects' or 'object_records'."
+            )
+    else:
+        raise ValueError("Invalid object-record format.")
+
+    if not isinstance(objects, list):
+        raise ValueError("Object records must be a list.")
+
+    normalized = []
+
+    for obj in objects:
+        if not isinstance(obj, dict):
+            raise ValueError("Each object record must be a dictionary.")
+
+        record = obj.copy()
+
+        object_id = record.get(
+            "object_id", record.get("id")
+        )
+
+        if object_id is None:
+            raise ValueError("Object record is missing object_id.")
+
+        if isinstance(object_id, bool) or not isinstance(
+            object_id, (int, np.integer)
+        ):
+            raise ValueError(
+                f"Object ID must be an integer: {object_id}"
+            )
+
+        record["object_id"] = int(object_id)
+        record["class_name"] = CLS_TO_ID.get(
+            int(record.get("class_id", 0)),
+            "unknown"
+        )
+
+        normalized.append(record)
+
+    return normalized
+
+
+def normalize_edges(data):
+    """Extract directed P&ID edges."""
+
+    if isinstance(data, list):
+        edges = data
+    elif isinstance(data, dict):
+        edges = data.get(
+            "edges",
+            data.get(
+                "connections",
+                data.get(
+                    "reconstructed_connections",
+                    data.get("expected_connections", [])
+                )
+            )
+        )
+    else:
+        raise ValueError("Invalid P&ID connection format.")
+
+    normalized = []
+
+    for edge in edges:
+        if isinstance(edge, dict):
+            source = edge.get("source", edge.get("from"))
+            target = edge.get("target", edge.get("to"))
+        elif isinstance(edge, (list, tuple)) and len(edge) == 2:
+            source, target = edge
+        else:
+            raise ValueError(f"Invalid P&ID edge: {edge}")
+
+        if source is None or target is None:
+            raise ValueError(f"Incomplete P&ID edge: {edge}")
+
+        normalized.append((source, target))
+
+    return normalized
+
+
+def load_scene(scene_name, scene_dir="data/scenes"):
+    """
+    Load:
+      <scene>.npz
+      <scene>_gt.json
+      pid_<scene>.json
+    """
+
+    scene_dir = Path(scene_dir)
+
+    npz_path = scene_dir / f"{scene_name}.npz"
+    gt_path = scene_dir / f"{scene_name}_gt.json"
+    pid_path = scene_dir / f"pid_{scene_name}.json"
+
+    for path in [npz_path, gt_path, pid_path]:
+        if not path.exists():
+            raise FileNotFoundError(
+                f"Required scene file missing: {path}"
+            )
+
+    # Load point cloud
+    with np.load(npz_path, allow_pickle=False) as data:
+        if "points" not in data:
+            raise ValueError(
+                "NPZ file must contain a 'points' array."
+            )
+
+        points = np.asarray(data["points"], dtype=np.float32)
+
+    if points.ndim != 2 or points.shape[1] < 3:
+        raise ValueError(
+            "Points must have shape (N, >=3)."
+        )
+
+    if not np.isfinite(points[:, :3]).all():
+        raise ValueError("Point cloud contains invalid coordinates.")
+
+    points = points[:, :3]
+
+    # Load object records
+    gt_data = load_json(gt_path)
+    objects = normalize_objects(gt_data)
+
+    # Load P&ID connections
+    pid_data = load_json(pid_path)
+
+    pid_edges = normalize_edges(pid_data)
+
+    return {
+        "scene_name": scene_name,
+        "points": points,
+        "objects": objects,
+        "pid_edges": pid_edges,
+        "data_source": "REAL_SCENE"
+    }
+
+
+def load_adapter_json(adapter_path):
+    """Load a combined adapter JSON file."""
+
+    data = load_json(adapter_path)
+
+    if not isinstance(data, dict):
+        raise ValueError("Adapter JSON must contain an object.")
+
+    if "points" not in data:
+        raise ValueError("Adapter JSON is missing points.")
+
+    points = np.asarray(data["points"], dtype=np.float32)
+
+    if points.ndim != 2 or points.shape[1] < 3:
+        raise ValueError("Points must have shape (N, >=3).")
+
+    if not np.isfinite(points[:, :3]).all():
+        raise ValueError("Point cloud contains invalid coordinates.")
+
+    return {
+        "scene_name": data.get("scene_name", "adapter_scene"),
+        "points": points[:, :3],
+        "objects": normalize_objects(data),
+        "pid_edges": normalize_edges(data.get("pid", {})),
+        "data_source": "ADAPTER_JSON"
+    }

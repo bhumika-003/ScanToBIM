@@ -1,0 +1,46 @@
+{
+  "factory_name": "Sample Industrial Plant",
+  "data_type": "SIMULATED_POC_DATA",
+  "objects": [
+    {
+      "id": "PIPE-01",
+      "type": "Pipe",
+      "classification_confidence": 0.96,
+      "geometric_fit": 0.92,
+      "surface_coverage": 0.88,
+      "occlusion": 0.12
+    },
+    {
+      "id": "VALVE-01",
+      "type": "Valve",
+      "classification_confidence": 0.91,
+      "geometric_fit": 0.85,
+      "surface_coverage": 0.72,
+      "occlusion": 0.28
+    },
+    {
+      "id": "PUMP-01",
+      "type": "Pump",
+      "classification_confidence": 0.97,
+      "geometric_fit": 0.94,
+      "surface_coverage": 0.95,
+      "occlusion": 0.05
+    },
+    {
+      "id": "PIPE-02",
+      "type": "Pipe",
+      "classification_confidence": 0.96,
+      "geometric_fit": 0.92,
+      "surface_coverage": 0.30,
+      "occlusion": 0.70
+    },
+    {
+      "id": "TANK-01",
+      "type": "Tank",
+      "classification_confidence": 0.89,
+      "geometric_fit": 0.82,
+      "surface_coverage": 0.65,
+      "occlusion": 0.35
+    }
+  ]
+}
